@@ -121,7 +121,8 @@
                 sec = "Accepted connection" + sec.split("\n-----------------------------------------------------------\nServer listening")[0]
                 d = "dl" if re.search(r"Bitrate\s+Retr\s+Cwnd", sec) else "ul"
                 if not re.search(r"\s(sender|receiver)\s*$", sec, re.M):
-                    print("%s %s: test without final summary (client stopped before the end)" % (ue, d.upper()), 
+                    print("%s %s: test without final summary (client stopped before the end)" % (ue, d.upper()),
+                          file=sys.stderr)
                 k = seen[(ue, d)] = seen.get((ue, d), 0) + 1
                 out = "/root/IPERF/iperf_%s_%s_%s%s.log" % (ue, d, ts, "" if k == 1 else "_%d" % k)
                 open(out, "w").write(sec.rstrip() + "\n")
