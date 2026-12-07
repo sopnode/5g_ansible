@@ -59,7 +59,7 @@
       rescue:
         - name: Final failure message
           ansible.builtin.fail:
-            msg: "gNB failed to start properly on both IP addresses."
+            msg: "gNB failed to start properly after {{ max_attempts }} attempts."
           when: not gnb_startup_success
 
     - name: Confirm success

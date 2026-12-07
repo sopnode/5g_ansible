@@ -71,5 +71,16 @@
           (pod_initial.resources[0].status.containerStatuses | selectattr('name', 'equalto', 'gnb') | first).restartCount | int
         }}
 
+  - name: Remove failed Helm release
+    # A release that deployed but whose pod restarted stays in place: remove it so that the next attempt starts again
+    kubernetes.core.helm:
+      name: srsran-gnb
+      release_namespace: "{{ ran_ns }}"
+      state: absent
+      wait: true
+    when:
+      - not gnb_startup_success | bool
+      - item | int < max_attempts | int
+
   when: not gnb_startup_success | bool
   
