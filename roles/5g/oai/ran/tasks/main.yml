@@ -73,9 +73,9 @@
           args:
             chdir: "{{ repo_dest }}"
 
-        - name: Swap USRP IP address
-          ansible.builtin.include_role:
-            name: 5g/oai/ran/n3xx_ip_swap
+        #- name: Swap USRP IP address
+        #  ansible.builtin.include_role:
+        #    name: 5g/oai/ran/n3xx_ip_swap
 
         - name: Restart OAI gNB pod
           ansible.builtin.command: "{{ demo_oai_script }} start-gnb"
